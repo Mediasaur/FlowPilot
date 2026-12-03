@@ -12,7 +12,7 @@ const solutions = await getSolutions();
 
   <h2>Solution List</h2>
   {solutions.length > 0 ?
-  <ul>
+  <ul class="grid lg:grid-cols-3 md:grid-cols-2 gap-x-4 gap-y-6">
     {solutions.map((item) => (
       <li>
         <h3><a href={`/solutions/` + item.fieldData.slug}>{item.fieldData.name}</a></h3>

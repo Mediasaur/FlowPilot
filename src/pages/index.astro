@@ -2,6 +2,7 @@
 
 import { getMarketingPages } from '../lib/webflow';
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
 
 const marketingPages = await getMarketingPages();
 
@@ -20,14 +21,28 @@ if (!homeMarketingPage.fieldData['hero-headline']) {
 
 
 
+const props = {
+  eyebrow: homeMarketingPage.fieldData['hero-eyebrow'],
+  headline: homeMarketingPage.fieldData['hero-headline'],
+  body: homeMarketingPage.fieldData['hero-body'],
+  primaryCtaLabel: homeMarketingPage.fieldData['primary-cta-label'],
+  primaryCtaUrl: homeMarketingPage.fieldData['primary-cta-url'],
+  secondaryCtaLabel: homeMarketingPage.fieldData['secondary-cta-label'],
+  secondaryCtaUrl: homeMarketingPage.fieldData['secondary-cta-url'],
+};
+
 ---
 
 <Layout title="FlowPilot | Home">
-  <div class="text-sm font-semibold uppercase tracking-wider text-blue-700">{ homeMarketingPage.fieldData['hero-eyebrow'] }</div>
-  <h1 class="mt-4 max-w-3xl text-5xl font-bold tracking-tight text-slate-900">{ homeMarketingPage.fieldData['hero-headline'] }</h1>
-  <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">{ homeMarketingPage.fieldData['hero-body'] }</p>
-  <div class="mt-8 flex flex-wrap gap-4">
-    <a class="inline-flex items-center justify-center rounded-md bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800" href={ homeMarketingPage.fieldData['primary-cta-url'] }>{ homeMarketingPage.fieldData['primary-cta-label'] }</a>
-    <a class="inline-flex items-center justify-center rounded-md border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50" href={ homeMarketingPage.fieldData['secondary-cta-url'] }>{ homeMarketingPage.fieldData['secondary-cta-label'] }</a>
-  </div>
+
+  <Hero 
+    eyebrow={props.eyebrow}
+    headline={props.headline}
+    body={ props.body }
+    primaryCtaLabel={ props.primaryCtaLabel }
+    primaryCtaUrl={ props.primaryCtaUrl }
+    secondaryCtaLabel={ props.secondaryCtaLabel }
+    secondaryCtaUrl={ props.secondaryCtaUrl }
+  />
+  
 </Layout>
